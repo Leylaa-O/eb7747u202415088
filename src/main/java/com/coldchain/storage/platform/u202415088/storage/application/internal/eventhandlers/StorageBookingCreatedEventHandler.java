@@ -15,8 +15,12 @@ public class StorageBookingCreatedEventHandler {
 
     @EventListener
     public void on(StorageBookingCreatedEvent event) {
-        eventPublisher.publishEvent(new MaintenanceTaskRequiredEvent(
-                event.vehicleCode().toString(), event.parameter(), event.measuredValue(),
-                event.minimumValue(), event.maximumValue(), event.inspectedAt()));
+        eventPublisher.publishEvent(
+                new StorageBookingCreatedEvent(
+                        booking.getRoomId(),
+                        booking.getId(),
+                        booking.getRequestedCapacity(),
+                        booking.getRequestedAt()
+                ));
     }
 }

@@ -2,8 +2,10 @@ package com.coldchain.storage.platform.u202415088.storage.domain.model.aggregate
 
 import com.coldchain.storage.platform.u202415088.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import com.coldchain.storage.platform.u202415088.shared.domain.model.valueobjects.StorageCapacity;
+import com.coldchain.storage.platform.u202415088.storage.domain.model.valueobjects.RoomStatus;
 import lombok.Getter;
 
+import java.math.BigDecimal;
 import java.util.Objects;
 
 @Getter
@@ -27,8 +29,15 @@ public class ColdRoom extends AbstractDomainAggregateRoot<ColdRoom> {
         return coldRoom;
     }
 
-    public boolean isEligibleForBooking(){
-        return false;
+    public RoomStatus getRoomStatus() {
+        return availableCapacity.amount().compareTo(BigDecimal.ZERO) > 0
+                && activeBookingId == null
+                ? RoomStatus.AVAILABLE
+                : RoomStatus.UNAVAILABLE;
+    }
+
+    public boolean isEligibleForBooking() {
+        return getRoomStatus() == RoomStatus.AVAILABLE;
     }
 }
 

@@ -7,3 +7,4 @@ import com.coldchain.storage.platform.u202415088.storage.application.commands.Cr
 public interface StorageBookingCommandService {
     Result<Long, ApplicationError> handle(CreateStorageBookingCommand command);
 }
+

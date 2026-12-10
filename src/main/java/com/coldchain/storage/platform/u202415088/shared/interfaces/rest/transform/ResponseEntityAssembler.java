@@ -1,8 +1,8 @@
 package com.coldchain.storage.platform.u202415088.shared.interfaces.rest.transform;
 
-import com.plassertheurer.platform.u202415088.shared.application.result.ApplicationError;
-import com.plassertheurer.platform.u202415088.shared.application.result.Result;
-import com.plassertheurer.platform.u202415088.shared.interfaces.rest.transform.ProblemDetailFromApplicationErrorAssembler;
+import com.coldchain.storage.platform.u202415088.shared.application.result.ApplicationError;
+import com.coldchain.storage.platform.u202415088.shared.application.result.Result;
+import com.coldchain.storage.platform.u202415088.shared.interfaces.rest.transform.ProblemDetailFromApplicationErrorAssembler;
 import org.jspecify.annotations.NullMarked;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
