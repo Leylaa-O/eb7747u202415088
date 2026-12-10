@@ -22,7 +22,7 @@ public class ColdRoom extends AbstractDomainAggregateRoot<ColdRoom> {
     }
 
     public static ColdRoom reconstitute(Long id, String roomCode, String locationCode, StorageCapacity availableCapacity, Long activeBookingId) {
-        var coldRoom = new ColdRoom(roomCode, locationCode, availableCapacity, activeBookingId);
+        var coldRoom = new ColdRoom(roomCode, locationCode, new StorageCapacity(availableCapacity.amount(), availableCapacity.unit()), activeBookingId);
         coldRoom.id = id;
         return coldRoom;
     }
